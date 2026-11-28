@@ -1,6 +1,11 @@
 # Healthcare Pixel Tracking Detection System
 
-## Project Status (July 2025)
+> **Dormant (as of 2026-11-27).** This project is no longer under active development.
+> The status, phases and readiness notes below are a July 2025 snapshot, kept as history;
+> do not treat them as current. Dependency and security maintenance (Renovate, CVE bumps)
+> may still land. Start new feature work only after the owner reactivates the project.
+
+## Project Status (July 2025 snapshot)
 ✅ **Phase 1 & 2 COMPLETE** - Core functionality implemented and tested
 - Phase 1: Core Detection Script ✓
 - Phase 2: Enhanced Detection ✓
