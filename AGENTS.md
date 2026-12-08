@@ -1,4 +1,4 @@
-<!-- REVIEW-PROCESS-VERSION: 3 -->
+<!-- REVIEW-PROCESS-VERSION: 4 -->
 
 <!-- REVIEW-PROCESS-BLOCK:START -->
 ## Review convergence
@@ -11,13 +11,22 @@ comment.
 
 A **review round** is one complete feedback cycle on a frozen candidate: every
 semantic reviewer the repository contract requires is requested once, and together
-they return at least one new finding. Several reviewers on the same frozen head are
+they return at least one new finding that requires a branch change. Several
+reviewers on the same frozen head are
 one round, not one round each — that is what keeps rounds one-to-one with
 correction batches. Rounds one and two may each be answered by exactly one
 consolidated batch, so `REVIEW-CORRECTION-BATCHES` starts at `0` and has a hard
 maximum of `2`.
 
-A third round receives dispositions and no fix push. Close the PR, name the
+A cycle whose new findings are all downstream requirements, optional suggestions or
+repeats of findings already dispositioned is answered once in the PR thread and is
+not a round. The reviewer's verdict governs: a FAIL, or a P0 or P1 finding, cannot
+be reclassified by the author; a P2 is fixed or answered with evidence that it needs
+no change; and a finding that is then fixed counted. When
+every required reviewer has passed the same frozen head and only such notes remain,
+merge under the normal rule.
+
+A third counted round receives dispositions and no fix push. Close the PR, name the
 structural or scope problem it exposed, and take one of three routes: rebuild the
 change from the ground up, split it into smaller pull requests, or carry the
 verified work into a successor issue. Each starts a fresh review envelope.
